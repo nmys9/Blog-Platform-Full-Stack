@@ -1,0 +1,80 @@
+<main class="profile-page">
+  <div class="profile-page__container">
+    <section class="profile-card">
+      <div class="profile-card__header">
+        <h1 class="profile-card__title">My Profile</h1>
+        <p class="profile-card__subtitle">Manage your personal information and bio.</p>
+      </div>
+
+      @if (errorMessage(); as error) {
+        <div class="error-box">
+          <p class="error-box__message">{{ error }}</p>
+        </div>
+      }
+
+      <form [formGroup]="updateUserForm" (ngSubmit)="onSubmit()" class="profile-card__form">
+        <div class="profile-card__group">
+          <label for="firstName" class="profile-card__label">
+            First Name
+          </label>
+          <input
+            class="profile-card__input"
+            id="firstName"
+            type="text"
+            formControlName="firstName"
+            placeholder="Enter your first name"
+          >
+          <app-validation-message [control]="updateUserForm.controls['firstName']" label="First Name" />
+        </div>
+
+        <div class="profile-card__group">
+          <label for="lastName" class="profile-card__label">
+            Last Name
+          </label>
+          <input
+            class="profile-card__input"
+            id="lastName"
+            type="text"
+            formControlName="lastName"
+            placeholder="Enter your last name"
+          >
+          <app-validation-message [control]="updateUserForm.controls['lastName']" label="Last Name" />
+        </div>
+
+        <div class="profile-card__group">
+          <label for="email" class="profile-card__label">
+            Email
+          </label>
+          <input
+            class="profile-card__input"
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email"
+          >
+          <app-validation-message [control]="updateUserForm.controls['email']" label="Email" />
+        </div>
+
+        <div class="profile-card__group">
+          <label for="bio" class="profile-card__label">Bio</label>
+          <textarea
+            id="bio"
+            class="profile-card__input profile-card__input--textarea"
+            formControlName="bio"
+            placeholder="Write your Bio here"
+          ></textarea>
+        </div>
+
+        <div class="profile-card__actions">
+          <button type="submit" class="btn btn--primary" [disabled]="saving() || !isDirty">
+            @if (saving()) {
+              Saving...
+            } @else {
+              Update
+            }
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>

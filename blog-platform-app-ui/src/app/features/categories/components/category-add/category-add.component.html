@@ -1,0 +1,33 @@
+<div class="dialog" (click)="onCancel()">
+  <div class="dialog__panel" (click)="$event.stopPropagation()" >
+
+    <div class="dialog__header">
+      <h3 class="dialog__title">Add Category</h3>
+    </div>
+
+    <form class="dialog__form" (ngSubmit)="onSubmit()" [formGroup]="categoryForm">
+      <div class="dialog__group">
+        <label for="name" class="dialog__label">Name</label>
+        <input
+          type="text"
+          id="name"
+          class="dialog__input"
+          formControlName="name"
+          placeholder="Write your category name here"
+        >
+      </div>
+
+      <div class="dialog__actions">
+        <button type="submit" class="btn btn--primary" [disabled]="loading() || !isDirty" >
+          @if (loading()){
+            Saving...
+          } @else {
+            Save
+          }
+        </button>
+
+        <button type="button" class="btn btn--outline" (click)="onCancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

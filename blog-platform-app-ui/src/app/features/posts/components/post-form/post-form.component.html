@@ -1,0 +1,47 @@
+<form [formGroup]="postForm" (ngSubmit)="onSubmit()" class="post-form">
+  <div class="post-form__group">
+    <label for="title" class="post-form__label">Title</label>
+    <input
+      type="text"
+      id="title"
+      class="post-form__input"
+      formControlName="title"
+      placeholder="Write your post title here"
+    >
+    <app-validation-message [control]="postForm.controls['title']" label="Title"/>
+  </div>
+
+  <div class="post-form__group">
+    <label for="content" class="post-form__label">Content</label>
+    <textarea
+      id="content"
+      class="post-form__input"
+      formControlName="content"
+      placeholder="Write your content here (at least 20 characters)"
+      rows="10"
+      cols="40"
+    ></textarea>
+    <app-validation-message [control]="postForm.controls['content']" label="Content"/>
+  </div>
+
+  <div class="post-form__group">
+    <label for="category" class="post-form__label">Select Category</label>
+    <select id="category" class="post-form__select" formControlName="categoryId">
+      <option value="" disabled selected>Choose a category...</option>
+      @for (category of categories(); track category.id) {
+        <option [value]="category.id">{{ category.name }}</option>
+      }
+    </select>
+    <app-validation-message [control]="postForm.controls['categoryId']" label="Category"/>
+  </div>
+
+  <div class="post-form__button">
+    <button type="submit" class="btn btn--primary" [disabled]="loading() || (initialData() && !isDirty)">
+      @if (loading()) {
+        Saving...
+      } @else {
+        {{ initialData() ? 'Update Post' : 'Create Post' }}
+      }
+    </button>
+  </div>
+</form>

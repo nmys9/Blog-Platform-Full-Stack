@@ -1,0 +1,29 @@
+@if (post(); as post) {
+  <article class="post-card">
+    <div class="post-card__header">
+      <span class="post-card__badge">{{ post.category.name }}</span>
+    </div>
+
+    <div class="post-card__body">
+      <h3 class="post-card__title">{{ post.title }}</h3>
+      <p class="post-card__excerpt">{{ post.content | truncate: 150}}</p>
+    </div>
+
+    <div class="post-card__footer">
+      <div class="post-card__meta">
+        <span class="post-card__author">{{ post.user.firstName }} {{ post.user.lastName}}</span>
+        <span class="post-card__date"> {{ post.createdAt | date: 'mediumDate'}}</span>
+      </div>
+
+      <div class="post-card__actions">
+        <a class="post-card__link" [routerLink]="['/posts/explore', post.id]">Read More<i class="bi bi-arrow-right"></i></a>
+        @if(owner() && showActions()){
+          <button type="button" class="btn btn--primary" [routerLink]="['/posts/edit', post.id]" title="Edit Post">
+            <i class="bi bi-pencil-square"></i>
+          </button>
+        }
+      </div>
+    </div>
+  </article>
+}
+

@@ -1,0 +1,54 @@
+@if (selectedPost(); as post) {
+  <main class="post-details">
+    <div class="post-details__container">
+
+      <div class="post-details__header">
+        <div class="post-details__category">
+          <span class="badge badge--primary text-uppercase">
+            {{ post.category.name }}
+          </span>
+        </div>
+
+        <h1 class="post-details__title">{{ post.title }}</h1>
+
+        <div class="post-details__meta">
+          <span class="post-details__author">
+            By <strong>{{ post.user.firstName }} {{ post.user.lastName }}</strong>
+          </span>
+          <span class="post-details__divider">|</span>
+          <time class="post-details__date">
+            {{ post.createdAt | date:'mediumDate' }}
+          </time>
+        </div>
+      </div>
+
+      <article class="post-details__body">
+        <div class="post-details__content">
+          {{ post.content }}
+        </div>
+      </article>
+
+      <hr class="post-details__separator">
+
+      <section class="post-details__comments comments-section">
+        <h2 class="comments-section__title">Comments</h2>
+
+        @if (isLoggedIn()) {
+          <div class="comments-section__add">
+            <app-comment-add [postId]="post.id"/>
+          </div>
+        }
+
+        <div class="comments-section__list">
+          <app-comments-list [comments]="post.comments" />
+        </div>
+      </section>
+
+    </div>
+  </main>
+} @else {
+  <div class="post-details__loading">
+    <div class="loading-spinner"></div>
+    <p>Fetching post details...</p>
+  </div>
+}

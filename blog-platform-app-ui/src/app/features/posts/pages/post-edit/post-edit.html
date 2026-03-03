@@ -1,0 +1,35 @@
+<main class="edit-post-page">
+  <div class="edit-post-page__container">
+    <section class="edit-post-card">
+
+      <div class="edit-post-card__header">
+        <h1 class="edit-post-card__title">Edit Post</h1>
+        <p class="edit-post-card__subtitle">Update your content and keep the community engaged.</p>
+      </div>
+
+      <div class="edit-post-card__body">
+        @if (errorMessage(); as error) {
+          <div class="error-box">
+            <p class="error-box__message">{{ error }}</p>
+          </div>
+        }
+
+        @else if(request(); as post) {
+          <app-post-form
+            [loading]="saving()"
+            [initialData]="post"
+            (formSubmitted)="onFormSubmitted($event)"
+          />
+        }
+
+        @else {
+          <div class="loading-state">
+            <p>Fetching post data...</p>
+          </div>
+        }
+      </div>
+
+    </section>
+
+  </div>
+</main>

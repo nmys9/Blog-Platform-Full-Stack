@@ -1,0 +1,116 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.post-card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: $spacing-6;
+  transition: transform $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $shadow-card-hover;
+  }
+
+  &__header {
+    margin-bottom: $spacing-4;
+  }
+
+  &__badge {
+    display: inline-block;
+    padding: $spacing-1 $spacing-3;
+    background-color: rgba($color-primary, 0.1);
+    color: $color-primary;
+    border-radius: $radius-full;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__body {
+    flex: 1;
+    margin-bottom: $spacing-6;
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-2;
+    line-height: $line-height-tight;
+
+  }
+
+  &__excerpt {
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+    line-height: $line-height-relaxed;
+  }
+
+  &__footer {
+    padding-top: $spacing-4;
+    border-top: 1px solid $color-border-light;
+    @include flex-between;
+    gap: $spacing-4;
+  }
+
+  &__meta {
+    @include flex-column;
+    gap: $spacing-1;
+  }
+
+  &__author {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  &__date {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-3;
+  }
+
+  &__link {
+    color: $color-primary;
+    font-weight: $font-weight-bold;
+    font-size: $font-size-sm;
+    text-decoration: none;
+    @include flex-center;
+    gap: $spacing-1;
+    transition: color $transition-fast;
+
+    i {
+      transition: transform $transition-fast;
+    }
+
+    &:hover {
+      color: $color-primary-dark;
+
+      i {
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  .btn--primary {
+    @include button-base;
+    padding: $spacing-3;
+    background-color: $color-bg-light;
+    color: $color-text-secondary;
+    border-radius: $radius-md;
+
+    &:hover {
+      background-color: $color-primary-subtle;
+      color: $color-primary;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<article class="comment-editor">
+  <form [formGroup]="commentForm" (ngSubmit)="onSubmit()" class="comment-editor__form">
+    <div class="comment-editor__group">
+      <input
+        class="comment-editor__input"
+        type="text"
+        formControlName="content"
+        placeholder="Enter your Comment"
+      >
+    </div>
+    <button type="submit" class="btn btn--primary" title="Send Comment" [disabled]="loading() || commentForm.invalid">
+      <i class="bi bi-send"></i>
+    </button>
+  </form>
+</article>
+

@@ -1,0 +1,25 @@
+<section class="category-filter">
+  <div class="category-filter__list">
+    <a
+      [routerLink]="['/posts/explore']"
+      [routerLinkActiveOptions]="{exact: true}"
+      routerLinkActive="is-active"
+      class="category-filter__item"
+    >
+      All
+    </a>
+    @for (category of categories(); track category.id) {
+      <a
+        [routerLink]="['/posts/explore']"
+        [queryParams]="{ categoryId: category.id}"
+        routerLinkActive="is-active"
+        class="category-filter__item"
+      >
+        {{ category.name}}
+      </a>
+
+    } @empty {
+      <p class="category-filter__empty">No categories available.</p>
+    }
+  </div>
+</section>

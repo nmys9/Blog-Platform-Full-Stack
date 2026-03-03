@@ -1,0 +1,29 @@
+<article class="comments">
+  @if (comments() && comments()!.length > 0) {
+    <div class="comments__list">
+      @for (comment of comments(); track comment.id) {
+        <article class="comments-item">
+
+          <div class="comments-item__content">
+            <div class="comment-item__meta">
+              <span class="comment-item__author">
+                {{ comment.user.firstName }} {{comment.user.lastName}}
+              </span>
+              <span class="comment-item__date">
+                {{ comment.createdAt | date: 'mediumDate'}}
+              </span>
+            </div>
+
+            <p class="comment-item__text">
+              {{ comment.content}}
+            </p>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="comments__empty">
+      <p>No comments yet. Be the first to share your thoughts!</p>
+    </div>
+  }
+</article>

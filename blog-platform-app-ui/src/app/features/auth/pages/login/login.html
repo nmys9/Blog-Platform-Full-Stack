@@ -1,0 +1,58 @@
+<main class="main">
+  <section class="login">
+    <div class="login__card">
+      <div class="login__header">
+        <h1 class="login__title">Welcome Back to StackSpace</h1>
+        <p class="login__subtitle">Enter your email and password to continue.</p>
+      </div>
+
+      @if (errorMessage(); as error){
+        <div class="login__error">{{ error }}</div>
+      }
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login__form">
+
+        <div class="login__group">
+          <label for="email" class="login__label">
+            Email
+          </label>
+          <input
+            class="login__input"
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email"
+          >
+          <app-validation-message [control]="loginForm.controls['email']" label="Email" />
+        </div>
+
+        <div class="login__group">
+          <label for="pass" class="login__label">
+            Password
+          </label>
+          <input
+            class="login__input"
+            id="pass"
+            type="password"
+            formControlName="password"
+            placeholder="Enter your password"
+          >
+          <app-validation-message [control]="loginForm.controls['password']" label="Password" />
+        </div>
+
+        <button type="submit" class="btn btn--primary login__submit" [disabled]="loading()">
+          @if (loading()){
+            Please wait...
+          } @else {
+            Login
+          }
+        </button>
+      </form>
+
+      <div class="login__footer">
+        <p>Don't have an account? <a routerLink="/auth/register" class="login__link">Register</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+

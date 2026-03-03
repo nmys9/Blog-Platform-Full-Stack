@@ -1,0 +1,109 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: $color-bg-white;
+  border-bottom: 1px solid $color-border-light;
+
+  &__container {
+    display: flex;
+    align-items: center;
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $spacing-6;
+    height: $header-height;
+  }
+
+  &__logo {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    margin: 0 $spacing-8;
+    white-space: nowrap;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+
+    @include respond-to(lg) {
+      display: none;
+      &--open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: $header-height;
+        left: 0;
+        width: 100%;
+        background: $color-bg-white;
+        padding: $spacing-6;
+        box-shadow: $shadow-card;
+        gap: $spacing-6;
+      }
+    }
+  }
+
+  &__nav-group {
+    display: flex;
+    align-items: center;
+    gap: $spacing-4;
+
+    &--center{
+      flex: 3;
+    }
+
+    &--actions{
+      flex: 1;
+    }
+
+    @include respond-to(lg) {
+      flex-direction: column;
+      width: 100%;
+    }
+
+  }
+
+  &__link {
+    color: $color-text-primary;
+    padding: $spacing-2 $spacing-4;
+    border-radius: $radius-md;
+    transition: all $transition-fast;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: rgba($color-primary, 0.05);
+      color: $color-primary;
+    }
+
+    &.is-active {
+      color: $color-primary-dark;
+      background-color: rgba($color-primary, 0.1);
+      font-weight: $font-weight-bold;
+    }
+
+    &--write {
+      color: $color-primary;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  &__logout {
+    @include button-outline;
+    padding: $spacing-2 $spacing-4;
+    font-size: $font-size-sm;
+    margin-left: $spacing-2;
+  }
+
+  &__toggle {
+    display: none;
+    margin-left: auto;
+    @include respond-to(lg) {
+      display: block;
+    }
+  }
+}

@@ -1,0 +1,7 @@
+@if (posts()) {
+  <div class="post-feed__grid">
+    @for (post of displayedPosts(); track post.id) {
+      <app-post-card [post]="post" [showActions]="canEdit()" class="post-feed__item"/>
+    }
+  </div>
+}

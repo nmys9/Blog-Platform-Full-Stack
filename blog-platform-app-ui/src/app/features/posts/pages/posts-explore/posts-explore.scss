@@ -1,0 +1,88 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.explore-page {
+  min-height: 100vh;
+  padding: $spacing-10 0;
+
+  &__container {
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $spacing-8;
+
+    @include respond-to('md') {
+      padding: 0 $spacing-6;
+    }
+  }
+}
+
+.explore-section {
+  margin-bottom: $spacing-12;
+
+  &__header {
+    @include flex-between;
+    align-items: center;
+    margin-bottom: $spacing-6;
+    gap: $spacing-4;
+
+    .btn {
+      @include button-primary;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    font-family: $font-family-heading;
+    position: relative;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 4px;
+      background-color: $color-primary;
+      border-radius: $radius-full;
+      margin-top: $spacing-1;
+    }
+  }
+
+  &__status {
+    margin: $spacing-4 0;
+    text-align: center;
+  }
+
+  &__list, &__grid {
+    width: 100%;
+  }
+}
+
+.empty-state {
+  @include flex-column-center;
+  text-align: center;
+  padding: $spacing-16 $spacing-8;
+  background-color: $color-bg-white;
+  border-radius: $radius-xl;
+  border: 2px dashed $color-border-light;
+  margin-top: $spacing-10;
+
+  &__title {
+    font-size: $font-size-2xl;
+    color: $color-text-primary;
+    margin-bottom: $spacing-4;
+  }
+
+  &__text {
+    font-size: $font-size-base;
+    color: $color-text-muted;
+    max-width: 400px;
+    margin-bottom: $spacing-8;
+    line-height: $line-height-relaxed;
+  }
+
+  .btn--outline {
+    @include button-outline;
+    padding: $spacing-3 $spacing-8;
+  }
+}

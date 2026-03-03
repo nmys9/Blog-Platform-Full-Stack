@@ -1,0 +1,62 @@
+<main class="home-page">
+  <section class="hero">
+    <div class="hero__container">
+      <div class="hero__content">
+        <h1 class="hero__title">StackSpace</h1>
+        <p class="hero__subtitle">Your space to share, discover, and grow with developers.</p>
+      </div>
+      <div class="hero__actions">
+        <button class="btn btn--primary" routerLink="/auth/login">Get Started</button>
+        <button class="btn btn--outline" routerLink="/posts/explore">Explore Posts</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="home-page__container">
+    <section class="home-section home-section--posts">
+      <h2 class="home-section__title">Latest Posts</h2>
+      <div class="home-section__status">
+        @if (isPostLoading()) {
+          <div class="loading">Loading Posts...</div>
+        } @else if (postError(); as errorMessage) {
+          <div class="error-box">
+            <h3 class="error-box__title">Something went wrong</h3>
+            <p class="error-box__message">{{ errorMessage }}</p>
+          </div>
+        }
+      </div>
+
+      @if (posts() && posts().length > 0) {
+        <div class="home-section__grid">
+          <app-post-list [posts]="posts()" [limit]="3"/>
+        </div>
+      } @else {
+        <div class="home-section__empty">
+          <h3>No posts found yet!</h3>
+          <p>Be the first to share something with the community.</p>
+          <button class="btn btn--primary" routerLink="/posts/add">Write Post</button>
+        </div>
+      }
+    </section>
+
+    <section class="home-section home-section--categories">
+      <h2 class="home-section__title">Explore by Category</h2>
+
+      <div class="home-section__status">
+        @if (isCategoryLoading()) {
+          <div class="loading">Loading Category...</div>
+        } @else if (categoryError(); as errorMessage) {
+          <div class="error-box">
+            <h2 class="error-box__title">Something went wrong</h2>
+            <p class="error-box__message">{{ errorMessage }}</p>
+          </div>
+        }
+      </div>
+        @if (categories()) {
+        <div class="home-section__list">
+          <app-categories-list [categories]="categories()"/>
+        </div>
+      }
+    </section>
+  </div>
+</main>

@@ -1,0 +1,87 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-family-base;
+  line-height: $line-height-normal;
+  color: $color-text-primary;
+  background: $color-bg-light;
+}
+
+header, footer {
+  font-family: $font-family-heading;
+  line-height: $line-height-normal;
+  color: $color-text-primary;
+  background: $color-bg-page;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-snug;
+  color: $color-text-primary;
+}
+
+h1 {
+  font-size: $font-size-4xl;
+}
+
+h2 {
+  font-size: $font-size-3xl;
+}
+
+h3 {
+  font-size: $font-size-xl;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: $color-text-primary;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary-dark;
+  }
+}
+
+button {
+  font-family: $font-family-base;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font-family: $font-family-base;
+}
+
+.container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 $spacing-4;
+}
+
+.container-sm {
+  max-width: $container-max-width-sm;
+  margin: 0 auto;
+}

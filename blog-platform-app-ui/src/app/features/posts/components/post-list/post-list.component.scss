@@ -1,0 +1,26 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.post-feed {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-8;
+    padding: $spacing-6 0;
+
+    @include respond-to('lg') {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $spacing-6;
+    }
+
+    @include respond-to('md') {
+      grid-template-columns: 1fr;
+      gap: $spacing-4;
+    }
+  }
+
+  &__item {
+    display: block;
+    height: 100%;
+  }
+}

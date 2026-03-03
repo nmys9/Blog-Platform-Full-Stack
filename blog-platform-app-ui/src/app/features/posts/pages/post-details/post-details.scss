@@ -1,0 +1,123 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.post-details {
+  //background-color: $color-bg-page;
+  min-height: calc(100vh - #{$header-height} - #{$footer-height});
+  padding: $spacing-12 0;
+
+  &__container {
+    max-width: 800px; // عرض أقل قليلاً من المعتاد لراحة العين أثناء القراءة
+    margin: 0 auto;
+    padding: 0 $spacing-6;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-10;
+  }
+
+  &__category {
+    margin-bottom: $spacing-4;
+
+    .badge {
+      padding: $spacing-1 $spacing-4;
+      background-color: rgba($color-primary, 0.1);
+      color: $color-primary;
+      border-radius: $radius-full;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-4xl; // خط كبير وواضح
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-6;
+    line-height: $line-height-tight;
+    font-family: $font-family-heading;
+
+    @include respond-to('md') {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: $spacing-3;
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+  }
+
+  &__divider {
+    color: $color-border-light;
+  }
+
+  &__body {
+    background-color: $color-bg-white;
+    padding: $spacing-10;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-sm;
+    margin-bottom: $spacing-12;
+
+    @include respond-to('md') {
+      padding: $spacing-6;
+    }
+  }
+
+  &__content {
+    font-size: $font-size-lg;
+    line-height: $line-height-relaxed; // مسافة بين الأسطر لراحة القراءة
+    color: $color-text-primary;
+    white-space: pre-wrap; // للحفاظ على تقسيم الفقرات كما كتبها المستخدم
+    word-break: break-word;
+  }
+
+  &__separator {
+    border: 0;
+    border-top: 1px solid $color-border-light;
+    margin: $spacing-12 0;
+  }
+
+  &__loading {
+    @include flex-column-center;
+    min-height: 50vh;
+    color: $color-text-secondary;
+    gap: $spacing-4;
+  }
+}
+
+// قسم التعليقات
+.comments-section {
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-8;
+    color: $color-text-primary;
+  }
+
+  &__add {
+    margin-bottom: $spacing-10;
+    //padding: $spacing-6;
+    background-color: $color-bg-light;
+    border-radius: $radius-md;
+  }
+}
+
+// أنيميشن بسيط للتحميل
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba($color-primary, 0.1);
+  border-top-color: $color-primary;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

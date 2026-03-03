@@ -1,0 +1,71 @@
+<main class="explore-page">
+  <div class="explore-page__container">
+    <section class="explore-section explore-section--categories">
+      <div class="explore-section__header">
+        <h2 class="explore-section__title">Filter by Topic</h2>
+        @if (isAdmin()) {
+          <button class="btn btn--primary" (click)="onAddClick()">
+            <i class="bi bi-plus-circle"></i>Add Category
+          </button>
+        }
+      </div>
+
+      @if (isAdmin() && showAddDialog()) {
+        <div class="explore-section__dialog-overlay">
+          <app-category-add (cancelled)="onAddCancel()" />
+        </div>
+      }
+
+      <div class="explore-section__status">
+        @if (isCategoryLoading()) {
+          <div class="loading">Loading Category...</div>
+        } @else if (categoryError(); as errorMessage) {
+          <div class="error-box">
+            <h2 class="error-box__title">Something went wrong</h2>
+            <p class="error-box__message">{{ errorMessage }}</p>
+          </div>
+        }
+      </div>
+      @if (categories()) {
+        <div class="explore-section__list">
+          <app-categories-list [categories]="categories()"/>
+        </div>
+      }
+    </section>
+
+    <section class="explore-section explore-section--posts">
+      <div class="explore-section__header">
+        <h2 class="explore-section__title">{{ postTitle() }}</h2>
+        @if (isLoggedIn()) {
+          <button class="btn btn--primary" routerLink="/posts/add">
+            <i class="bi bi-pencil-square"></i> Write Post
+          </button>
+        }
+      </div>
+      <div class="explore-section__status">
+        @if (isPostLoading()) {
+          <div class="loading">Loading Posts...</div>
+        } @else if (postError(); as errorMessage) {
+          <div class="error-box">
+            <h3 class="error-box__title">Something went wrong</h3>
+            <p class="error-box__message">{{ errorMessage }}</p>
+          </div>
+        }
+      </div>
+
+      @if (posts() && posts().length > 0) {
+        <div class="explore-section__grid">
+          <app-post-list [posts]="posts()"/>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <h3 class="empty-state__title">No posts found yet!</h3>
+          @if (isLoggedIn()) {
+            <p  class="empty-state__text">Be the first to share something with the community.</p>
+            <button class="btn btn--outline" routerLink="/posts/add">Write Post</button>
+          }
+        </div>
+      }
+    </section>
+  </div>
+</main>

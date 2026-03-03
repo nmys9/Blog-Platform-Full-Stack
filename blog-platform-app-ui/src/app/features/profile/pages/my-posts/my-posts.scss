@@ -1,0 +1,82 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.my-posts-page {
+  min-height: calc(100vh - #{$header-height} - #{$footer-height});
+  padding: $spacing-12 0;
+
+  &__container {
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $spacing-8;
+  }
+
+  &__header {
+    @include flex-between;
+    align-items: flex-end;
+    margin-bottom: $spacing-12;
+    padding-bottom: $spacing-8;
+    border-bottom: 1px solid $color-border-light;
+
+    @include respond-to('md') {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-6;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-1;
+    font-family: $font-family-heading;
+  }
+
+  &__subtitle {
+    font-size: $font-size-lg;
+    color: $color-text-secondary;
+
+    strong {
+      color: $color-primary;
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  &__button {
+    @include button-primary;
+  }
+
+  &__content {
+    width: 100%;
+  }
+}
+
+.empty-state {
+  @include flex-column-center;
+  text-align: center;
+  padding: $spacing-16 $spacing-8;
+  background-color: $color-bg-white;
+  border-radius: $radius-xl;
+  border: 2px dashed $color-border-light;
+  margin-top: $spacing-10;
+
+  &__title {
+    font-size: $font-size-2xl;
+    color: $color-text-primary;
+    margin-bottom: $spacing-4;
+  }
+
+  &__text {
+    font-size: $font-size-base;
+    color: $color-text-muted;
+    max-width: 400px;
+    margin-bottom: $spacing-8;
+    line-height: $line-height-relaxed;
+  }
+
+  .btn--outline {
+    @include button-outline;
+    padding: $spacing-3 $spacing-8;
+  }
+}

@@ -1,0 +1,29 @@
+<main class="my-posts-page">
+  <div class="my-posts-page__container">
+
+    <div class="my-posts-page__header">
+      <div class="my-posts-page__info">
+        <h1 class="my-posts-page__title">My Journal</h1>
+        <p class="my-posts-page__subtitle">You have shared <strong>{{ posts().length }}</strong> stories with the world.</p>
+      </div>
+
+      <button class="btn btn--primary my-posts-page__button" routerLink="/posts/add">
+        Create New Post
+      </button>
+    </div>
+
+    <section class="my-posts-page__content">
+      @if (posts() && posts().length > 0) {
+        <app-post-list [posts]="posts()" [canEdit]="true" />
+      }
+      @else {
+        <div class="empty-state">
+          <h2 class="empty-state__title">No posts yet</h2>
+          <p class="empty-state__text">Start your journey by writing your first post today!</p>
+          <button class="btn btn--outline" routerLink="/posts/add">Write Your First Post</button>
+        </div>
+      }
+    </section>
+
+  </div>
+</main>

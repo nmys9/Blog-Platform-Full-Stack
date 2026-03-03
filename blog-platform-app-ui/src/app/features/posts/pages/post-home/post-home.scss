@@ -1,0 +1,128 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+
+.hero {
+  position: relative;
+  min-height: 60vh;
+  @include flex-center;
+  text-align: center;
+  background-image: url('public/hero-section.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  &__container {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    @include flex-column-center;
+    gap: $spacing-10;
+  }
+
+  &__content {
+    @include flex-column;
+    gap: $spacing-4;
+  }
+
+  &__title {
+    font-family: $font-family-heading;
+    font-size: $font-size-huge;
+    font-weight: $font-weight-bold;
+    color: $color-primary-dark;
+    line-height: $line-height-tight;
+    letter-spacing: -1px;
+
+    @include respond-to('lg') {
+      font-size: $font-size-4xl;
+    }
+
+    @include respond-to('md') {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__subtitle {
+    font-size: $font-size-2xl;
+    color: $color-text-secondary;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: $font-weight-medium;
+
+    @include respond-to('md') {
+      font-size: $font-size-lg;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-6;
+    margin-top: $spacing-4;
+
+    @include respond-to('md') {
+      flex-direction: column;
+      width: 50%;
+
+      .btn {
+        padding: $spacing-2 $spacing-8;
+        font-size: $font-size-sm;
+      }
+    }
+  }
+
+  .btn--primary {
+    @include button-primary;
+    padding: $spacing-4 $spacing-12;
+    font-size: $font-size-lg;
+    border-radius: $radius-2xl;
+    box-shadow: $shadow-primary;
+  }
+
+  .btn--outline {
+    @include button-outline;
+    padding: $spacing-4 $spacing-12;
+    font-size: $font-size-lg;
+    border-radius: $radius-2xl;
+    background-color: $color-bg-white;
+
+    &:hover {
+      background-color: $color-bg-light;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.home-page {
+  &__container {
+    margin: 0 $spacing-12;
+  }
+
+
+}
+
+.home-section {
+  @include flex-column-center;
+  gap: $spacing-5;
+
+  &__title {
+    margin-top: $spacing-12;
+  }
+
+  &__empty {
+     @include flex-column-center;
+     padding: $spacing-12;
+     background-color: $color-bg-white;
+     border-radius: $radius-lg;
+     border: 2px dashed $color-border-light;
+     text-align: center;
+     gap: $spacing-4;
+
+     h3 {
+       color: $color-text-secondary;
+     }
+
+    .btn {
+      @include button-outline;
+    }
+   }
+}

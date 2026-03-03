@@ -1,0 +1,58 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.category-filter {
+  padding: $spacing-8 0;
+  margin-bottom: $spacing-10;
+
+  &__list {
+    @include flex-center;
+    flex-wrap: wrap;
+    gap: $spacing-4;
+    justify-content: center;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: $spacing-3 $spacing-8;
+    min-width: 120px;
+
+    background-color: $color-bg-white;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-full;
+
+    color: $color-text-secondary;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    text-decoration: none;
+    transition: all $transition-base;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      border-color: $color-primary;
+      color: $color-primary;
+      background-color: rgba($color-primary, 0.02);
+      transform: translateY(-3px);
+      box-shadow: $shadow-md;
+    }
+
+    &.is-active {
+      background-color: $color-primary;
+      border-color: $color-primary;
+      color: $color-bg-white;
+      box-shadow: 0 10px 20px rgba($color-primary, 0.2);
+      transform: scale(1.05);
+    }
+  }
+
+  &__empty {
+    color: $color-text-muted;
+    font-size: $font-size-lg;
+    text-align: center;
+    width: 100%;
+  }
+}

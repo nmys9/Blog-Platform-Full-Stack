@@ -1,0 +1,60 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.add-post-page {
+  min-height: calc(100vh - #{$header-height} - #{$footer-height});
+  padding: $spacing-12 0;
+
+  &__container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 $spacing-6;
+  }
+}
+
+.add-post-card {
+  @include card;
+  padding: $spacing-10;
+  border-radius: $radius-xl;
+  background-color: $color-bg-white;
+
+  @include respond-to('md') {
+    padding: $spacing-6;
+  }
+
+  &__header {
+    margin-bottom: $spacing-10;
+    text-align: center;
+    position: relative;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: $color-primary-light;
+      margin: $spacing-4 auto 0;
+      border-radius: $radius-full;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-2;
+    font-family: $font-family-heading;
+  }
+
+  &__subtitle {
+    font-size: $font-size-base;
+    color: $color-text-muted;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: $line-height-relaxed;
+  }
+
+  &__body {
+    margin-top: $spacing-4;
+  }
+}

@@ -1,0 +1,16 @@
+<main class="add-post-page">
+  <div class="add-post-page__container">
+    <section class="add-post-card">
+      <div class="add-post-card__header">
+        <h1 class="add-post-card__title">Create New Post</h1>
+        <p class="add-post-card__subtitle">Share your knowledge and ideas with the community.</p>
+      </div>
+
+      <div class="add-post-card__body">
+        <app-post-form
+          [loading]="saving()"
+          (formSubmitted)="onFormSubmitted($event)"/>
+      </div>
+    </section>
+  </div>
+</main>

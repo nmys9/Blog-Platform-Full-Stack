@@ -1,0 +1,86 @@
+<main>
+  <section class="register">
+    <div class="register__card">
+      <div class="register__header">
+        <h1 class="register__title">Create your StackSpace Account</h1>
+        <p class="register__subtitle">Your space to share, discover, and grow with developers.</p>
+      </div>
+
+      @if (errorMessage(); as error){
+        <div class="register__error">{{ error }}</div>
+      }
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register__form">
+
+        <div class="register__group">
+          <label for="firstName" class="register__label">
+            First Name
+          </label>
+          <input
+            class="register__input"
+            id="firstName"
+            type="text"
+            formControlName="firstName"
+            placeholder="Enter your first name"
+          >
+          <app-validation-message [control]="registerForm.controls['firstName']" label="First Name" />
+        </div>
+
+        <div class="register__group">
+          <label for="lastName" class="register__label">
+            Last Name
+          </label>
+          <input
+            class="register__input"
+            id="lastName"
+            type="text"
+            formControlName="lastName"
+            placeholder="Enter your last name"
+          >
+          <app-validation-message [control]="registerForm.controls['lastName']" label="Last Name" />
+        </div>
+
+        <div class="register__group">
+          <label for="email" class="register__label">
+            Email
+          </label>
+          <input
+            class="register__input"
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email"
+          >
+          <app-validation-message [control]="registerForm.controls['email']" label="Email" />
+        </div>
+
+        <div class="register__group">
+          <label for="pass" class="register__label">
+            Password
+          </label>
+          <input
+            class="register__input"
+            id="pass"
+            type="password"
+            formControlName="password"
+            placeholder="Enter your password"
+          >
+          <app-validation-message [control]="registerForm.controls['password']" label="Password" />
+        </div>
+
+        <button type="submit" class="btn btn--primary register__submit" [disabled]="loading()">
+          @if (loading()){
+            Please wait...
+          } @else {
+            Register
+          }
+        </button>
+      </form>
+
+      <div class="register__footer">
+        <p>Already have an account? <a routerLink="/auth/login" class="register__link">Login</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
