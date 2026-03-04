@@ -1,7 +1,7 @@
 import {Component, inject, signal} from '@angular/core';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {AuthStateService} from '@state/auth-state.service';
-import {ActivatedRoute, Router, RouterLink} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {finalize} from 'rxjs';
 import {ValidationMessageComponent} from '@shared/components/validation-message/validation-message.component';
 

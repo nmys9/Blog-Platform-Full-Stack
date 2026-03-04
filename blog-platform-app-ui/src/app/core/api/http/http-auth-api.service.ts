@@ -5,7 +5,7 @@ import { RegisterRequest } from "@features/auth/models/register-request.model";
 import { User } from "@features/auth/models/user.model";
 import {map, Observable} from "rxjs";
 import {HttpClient} from '@angular/common/http';
-import {environment} from '../../../../environments/environment';
+import {environment} from '@env/environment';
 import {AuthResponse} from '@features/auth/models/auth-response.model';
 import {TokenService} from '@core/auth/token.service';
 

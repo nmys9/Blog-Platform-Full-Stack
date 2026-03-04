@@ -13,7 +13,7 @@
         @if (isLoggedIn()) {
           <a routerLink="/profile/me/posts" routerLinkActive="is-active" class="header__link">My Posts</a>
         } @else {
-          <a routerLink="/posts" routerLinkActive="is-active" class="header__link">Home</a>
+          <a routerLink="/posts" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="is-active" class="header__link">Home</a>
         }
         <a routerLink="/posts/explore" routerLinkActive="is-active" class="header__link">Explore</a>
       </div>
@@ -23,10 +23,10 @@
           <a routerLink="/posts/add" routerLinkActive="is-active" class="header__link header__link--write">
             <i class="bi bi-pencil-square"></i> Write Post
           </a>
-          <a routerLink="/profile/me" routerLinkActive="is-active" class="header__link header__link--user">
+          <a routerLink="/profile/me" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="is-active" class="header__link header__link--user">
             {{ displayName() }}
           </a>
-          <button class="header__logout" (click)="logout()">Logout</button>
+          <button type="button" class="header__logout" (click)="logout()">Logout</button>
         } @else {
           <a routerLink="/auth/login" routerLinkActive="is-active" class="header__link">Login</a>
           <a routerLink="/auth/register" routerLinkActive="is-active" class="header__link header__link--register">Register</a>

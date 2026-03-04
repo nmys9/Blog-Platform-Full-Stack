@@ -15,7 +15,6 @@ export class HeaderComponent {
   authState = inject(AuthStateService);
   router = inject(Router);
 
-  currentUser = this.authState.currentUser;
   isLoggedIn = this.authState.isLoggedIn;
   displayName = this.authState.displayName;
 

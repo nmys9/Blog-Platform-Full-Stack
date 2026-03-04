@@ -16,8 +16,8 @@ import {ValidationMessageComponent} from '@shared/components/validation-message/
 export class PostFormComponent implements OnInit {
   fb = inject(FormBuilder);
   categoryState = inject(CategoryStateService);
-  categories = this.categoryState.categories;
 
+  categories = this.categoryState.categories;
   readonly initialData= input<PostRequest | null>(null);
   readonly loading = input(false);
   readonly formSubmitted = output<PostRequest>();
