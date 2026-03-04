@@ -1,0 +1,17 @@
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: blog-platform-api
+  profiles:
+    active: dev
+
+  jpa:
+    open-in-view: false
+
+  jackson:
+    time-zone: UTC

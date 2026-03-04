@@ -1,0 +1,25 @@
+{
+  "groups": [
+    {
+      "name": "application.security.jwt",
+      "type": "com.qoutraining.blogplatformapi.auth.config.JwtProperties",
+      "sourceType": "com.qoutraining.blogplatformapi.auth.config.JwtProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "application.security.jwt.expiration",
+      "type": "java.lang.Long",
+      "sourceType": "com.qoutraining.blogplatformapi.auth.config.JwtProperties"
+    },
+    {
+      "name": "application.security.jwt.secret-key",
+      "type": "java.lang.String",
+      "sourceType": "com.qoutraining.blogplatformapi.auth.config.JwtProperties"
+    }
+  ],
+  "hints": [],
+  "ignored": {
+    "properties": []
+  }
+}
